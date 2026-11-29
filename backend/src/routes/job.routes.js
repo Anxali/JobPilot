@@ -7,7 +7,7 @@ const {
     getJobById,
     createJob,
     deleteJob
-} = require('../controllers/jobController');
+} = require('../controllers/job.controller');
 
 router.get('/getAllJobs', getJobs);
 router.get('/get/:id', getJobById);

@@ -7,7 +7,7 @@ const {
     createApplication,
     updateApplication,
     deleteApplication
-} = require('../controllers/applicationController');
+} = require('../controllers/application.controller');
 
 router.use(authMiddleware);
 

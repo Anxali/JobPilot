@@ -67,16 +67,12 @@ async function loginUser(req, res) {
             return res.status(500).json({ message: 'Unable to log in at this time.' });
         }
 
-        const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET, { expiresIn: '7d' });
+        const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET);
+
+        res.cookie('token', token);
 
         return res.status(200).json({
             message: 'Login successful.',
-            token,
-            user: {
-                id: user._id,
-                name: user.name,
-                email: user.email,
-            },
         });
     } catch (error) {
         console.error('Login failed:', error);
@@ -85,6 +81,7 @@ async function loginUser(req, res) {
 }
 
 async function logoutUser(req, res) {
+    res.clearCookie('token');
     return res.status(200).json({ message: 'Logout successful.' });
 }
 
